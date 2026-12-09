@@ -33,12 +33,14 @@ public class SandboxSecurityManager extends SecurityManager {
     private String workingFolder;
     private String javaHome;
     private String mavenRepository;
+    private String tempFolder;
 
     private boolean debug = false;
 
     public SandboxSecurityManager() {
         this.workingFolder = new File("").getAbsolutePath();
         this.javaHome = System.getProperty("java.home");
+        this.tempFolder = System.getProperty("java.io.tmpdir");
         this.mavenRepository = System.getProperty("dropProject.maven.repository");
         if (System.getProperty("dropProject.securityManager.debug") != null) {
             debug = true;
@@ -136,6 +138,7 @@ public class SandboxSecurityManager extends SecurityManager {
         return file.startsWith("/") &&
                 !(file.startsWith(workingFolder) ||
                         file.startsWith(javaHome) ||
+                        file.startsWith(tempFolder) ||
                         file.equals(RANDOM) ||
                         file.equals(URANDOM))
                 || file.startsWith("..")

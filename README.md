@@ -6,6 +6,7 @@ Current checks include:
 - Calling System.exit()
 - Trying to read a file outside the working dir (or one of its subdirs)
 - Trying to write a file outside the working dir (or one of its subdirs)
+- Trying to execute an external command (e.g., through `Runtime.exec()` or `ProcessBuilder`)
 
 Any of these will be detected by the Security Manager and will lead to a SecurityException being thrown.
 
@@ -16,7 +17,7 @@ Include the following dependency on your pom file:
     <dependency>
 	    <groupId>org.dropproject</groupId>
 	    <artifactId>drop-project-security-manager</artifactId>
-	    <version>0.2.4</version>
+	    <version>0.3.0</version>
 	</dependency>
 	
 Now, just set the security manager when calling your application like this:
